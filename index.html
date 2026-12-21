@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unplugged — a novel by Damon Vorell</title>
+<meta name="description" content="Nick Varga builds the alerts that keep you looking. Then the system turns on him. Unplugged — a novel by Damon Vorell. Read chapter one free.">
+<meta property="og:title" content="Unplugged — a novel by Damon Vorell">
+<meta property="og:description" content="Somebody is paid every time you look. Read chapter one free.">
+<meta property="og:image" content="assets/vsl-poster.jpg">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0b'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23d6b26c' stroke-width='3'/%3E%3Cpath d='M14 32 Q32 14 50 32 Q32 50 14 32Z' fill='none' stroke='%23d6b26c' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23d6b26c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b; --bg2:#111114; --ink:#ece8de; --dim:#8f8b83; --line:rgba(236,232,222,.12);
+  --red:#e2342c; --gold:#d6b26c; --paper:#e4dfd2;
+  --serif:"Instrument Serif",Georgia,serif; --sans:Inter,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",Menlo,Consolas,monospace; --wide:Syncopate,"Helvetica Neue",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--red);color:#fff}
+
+/* film grain */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.wrap{width:min(1180px,90vw);margin:0 auto}
+.eye{width:34px;height:34px;flex:none}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(10,10,11,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:14px;font-family:var(--wide);font-size:.72rem;letter-spacing:.34em}
+.links{display:flex;align-items:center;gap:34px}
+.links a{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);transition:color .2s}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:#120f0a;font-family:var(--sans);font-weight:600;
+  font-size:.92rem;padding:16px 28px;border-radius:999px;transition:transform .25s,box-shadow .25s;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px -10px rgba(214,178,108,.55)}
+.btn.small{padding:10px 18px;font-size:.8rem}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink);box-shadow:none}
+.links .btn{color:#120f0a;font-family:var(--sans);letter-spacing:0;text-transform:none}
+
+/* hero */
+.hero{position:relative;padding:112px 0 90px;overflow:hidden;text-align:center}
+.hero .bg{position:absolute;inset:0;background:url(assets/servers.jpg) center/cover;transform:scale(1.08);filter:brightness(.38) saturate(.8);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.18) translateY(-2%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,10,11,.2) 0%,rgba(10,10,11,.1) 40%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.file-tag{display:flex;gap:18px;align-items:center;justify-content:center;margin-bottom:18px}
+.rec{color:var(--red);animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4.6vw,4.4rem);line-height:1;letter-spacing:-.01em;margin:0 auto}
+h1 em{color:var(--red);font-style:italic}
+.hero-sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px 40px;margin-top:34px;text-align:left}
+.hero-sub p{max-width:440px;color:#c9c4b9;font-size:1.06rem}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.scroll-cue{position:absolute;right:5vw;bottom:12vh;z-index:2;writing-mode:vertical-rl;font-family:var(--mono);font-size:.66rem;letter-spacing:.3em;color:var(--dim)}
+
+/* sections */
+section{position:relative;padding:120px 0}
+.kicker{display:flex;align-items:center;gap:16px;margin-bottom:34px}
+.kicker::before{content:"";width:38px;height:1px;background:var(--red)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,4.6rem);line-height:1.02;max-width:16ch}
+h2 em{font-style:italic;color:var(--gold)}
+.lede{font-size:1.18rem;color:#cbc6bb;max-width:620px;margin-top:30px}
+
+/* film */
+.film-frame{position:relative;margin:30px auto 0;width:min(100%,calc((100vh - 250px) * 16 / 9));min-width:min(100%,640px);border-radius:6px;overflow:hidden;background:#000;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px var(--line)}
+.film-frame video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.film-meta{display:flex;justify-content:space-between;margin:14px auto 0;width:min(100%,calc((100vh - 250px) * 16 / 9));min-width:min(100%,640px)}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(0,0,0,.15),rgba(0,0,0,.55));cursor:pointer;transition:opacity .4s}
+.play span{width:104px;height:104px;border-radius:50%;border:1px solid rgba(236,232,222,.5);display:grid;place-items:center;backdrop-filter:blur(6px);transition:transform .3s,border-color .3s}
+.play:hover span{transform:scale(1.07);border-color:var(--gold)}
+.play svg{width:28px;margin-left:5px}
+.play.off{opacity:0;pointer-events:none}
+
+/* premise */
+.premise{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
+.dossier{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);padding:34px 36px;border-left:3px solid var(--red)}
+.dossier dl{display:grid;grid-template-columns:130px 1fr;gap:14px 20px;font-family:var(--mono);font-size:.82rem}
+.dossier dt{color:var(--dim);letter-spacing:.14em}
+.dossier dd{color:var(--ink)}
+.redact{background:var(--ink);color:transparent;user-select:none;border-radius:1px}
+.stat{display:flex;align-items:baseline;gap:18px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.stat b{font-family:var(--serif);font-weight:400;font-size:4.2rem;color:var(--red);line-height:1}
+
+/* cages */
+.cages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px}
+.cage{position:relative;aspect-ratio:3/4.2;overflow:hidden;border-radius:4px;isolation:isolate}
+.cage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .6s}
+.cage:hover img{transform:scale(1.06);filter:brightness(.7)}
+.cage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,10,11,.95));z-index:1}
+.cage .inner{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:30px}
+.cage .num{color:var(--red)}
+.cage h3{font-family:var(--serif);font-weight:400;font-size:2.7rem;line-height:1}
+.cage p{color:#c3beb3;font-size:.95rem;margin-top:12px;max-width:30ch}
+.bars{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(236,232,222,.09) calc(25% - 1px) 25%)}
+
+/* quote */
+.quote{padding:220px 0;text-align:center;overflow:hidden}
+.quote .bg{position:absolute;inset:0;background:url(assets/burn.jpg) center/cover;filter:brightness(.3) saturate(.9);transform:scale(1.1)}
+.quote::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,transparent 22%,transparent 78%,var(--bg) 100%),radial-gradient(ellipse at center,transparent 25%,var(--bg) 80%)}
+.quote blockquote{position:relative;z-index:2;font-family:var(--serif);font-style:italic;font-size:clamp(2.2rem,5.2vw,5rem);line-height:1.08;max-width:18ch;margin:0 auto}
+.quote cite{position:relative;z-index:2;display:block;margin-top:34px;font-style:normal}
+
+/* what's real */
+.real{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}
+.page{background:var(--paper);color:#1d1b18;padding:54px 50px 40px;border-radius:2px;box-shadow:0 50px 100px -30px rgba(0,0,0,.9);transform:rotate(-1.2deg)}
+.page .mono{color:#7d776c}
+.page h3{font-family:var(--serif);font-weight:400;font-size:3rem;margin:10px 0 26px;line-height:1}
+.page ol{list-style:none;counter-reset:i}
+.page li{counter-increment:i;display:flex;gap:20px;padding:15px 0;border-bottom:1px solid #cbc5b6;font-weight:400;font-size:1.02rem}
+.page li::before{content:counter(i,decimal-leading-zero);font-family:var(--mono);color:var(--red);font-size:.82rem;padding-top:3px}
+.page .src{font-family:var(--serif);font-style:italic;color:#7d776c;text-align:right;margin-top:22px;font-size:1.2rem}
+.fiction-note{margin-top:34px;padding:22px 24px;border:1px solid var(--line);font-size:.95rem;color:#b9b4a9}
+
+/* chapter one */
+.signup{display:grid;grid-template-columns:auto 1fr;gap:90px;align-items:center}
+.phone{width:300px;aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:#000;box-shadow:0 0 0 10px #18181b,0 0 0 11px #2a2a2e,0 60px 120px -30px rgba(0,0,0,.9)}
+.phone video{width:100%;height:100%;object-fit:cover}
+.notif{display:flex;gap:16px;align-items:center;background:rgba(240,240,244,.96);color:#141416;border-radius:22px;padding:16px 20px;max-width:440px;margin:34px 0 30px;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.notif .ic{width:46px;height:46px;border-radius:12px;background:#0f0d0a;color:var(--gold);display:grid;place-items:center;font-family:var(--sans);font-weight:600;font-size:.8rem;flex:none}
+.notif small{display:block;font-family:var(--sans);font-size:.72rem;color:#7a7a80;font-weight:600;letter-spacing:.04em}
+.notif strong{font-weight:500;font-size:1rem}
+form{display:flex;gap:10px;max-width:520px;margin-top:10px}
+input[type=email]{flex:1;min-width:0;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:1rem;padding:16px 22px;border-radius:999px;outline:none;transition:border-color .2s}
+input[type=email]:focus{border-color:var(--gold)}
+.form-note{margin-top:16px;font-size:.82rem;color:var(--dim)}
+.thanks{display:none;margin-top:18px;color:var(--gold);font-family:var(--serif);font-style:italic;font-size:1.5rem}
+
+/* author */
+.author{display:grid;grid-template-columns:auto 1fr;gap:70px;align-items:center;border-top:1px solid var(--line);padding-top:110px}
+.author .seal{width:190px;height:190px}
+.author p{color:#c3beb3;max-width:620px;margin-top:22px;font-size:1.08rem}
+
+footer{border-top:1px solid var(--line);padding:56px 0 70px;margin-top:40px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.foot p{max-width:560px;font-size:.84rem;color:var(--dim)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);filter:blur(8px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
+.rv.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+
+@media (max-width:900px){
+  .links a:not(.btn){display:none}
+  .premise,.real,.signup,.author{grid-template-columns:1fr;gap:56px}
+  .cages{grid-template-columns:1fr}
+  .cage{aspect-ratio:4/3.4}
+  section{padding:110px 0}
+  .phone{width:240px;margin:0 auto}
+  .page{transform:none;padding:40px 28px 30px}
+  .author .seal{width:130px;height:130px}
+  form{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="eye" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+    <path d="M22 50 Q50 24 78 50 Q50 76 22 50Z" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="50" cy="50" r="10" fill="currentColor"/>
+    <path d="M46 45.5 A6 6 0 1 0 54 45.5 M50 42.5 V49" fill="none" stroke="#0a0a0b" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header id="top">
+  <nav class="wrap">
+    <a href="#" class="brand" style="color:var(--ink)"><svg class="eye" style="color:var(--gold)"><use href="#eye"/></svg>DAMON VORELL</a>
+    <div class="links">
+      <a href="#film">The File</a>
+      <a href="#book">The Book</a>
+      <a href="#real">What's Real</a>
+      <a href="#author">Author</a>
+      <a href="#chapter-one" class="btn small">Read chapter one</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="film">
+  <div class="bg"></div>
+  <div class="wrap">
+    <div class="file-tag mono rv"><span class="rec">● REC</span><span>Tidewire Inc. — Internal — File 07 / 31</span></div>
+    <h1 class="rv d1">Somebody is paid every time you <em>look.</em></h1>
+    <div class="film-frame rv d2">
+      <video id="vsl" src="assets/unplugged-vsl.mp4" poster="assets/vsl-poster.jpg" preload="metadata" playsinline></video>
+      <div class="play" id="play"><span><svg viewBox="0 0 24 24" fill="#ece8de"><path d="M5 3l16 9-16 9z"/></svg></span></div>
+    </div>
+    <div class="film-meta mono rv d2"><span>The Tidewire File · 01:37</span><span>Sound on</span></div>
+    <div class="hero-sub rv d3">
+      <p><strong style="font-weight:500;color:var(--ink)">Unplugged</strong> — a novel by Damon Vorell. Nick Varga builds the alerts that keep you scrolling. Then the system he built turns on him.</p>
+      <div class="hero-ctas">
+        <a href="#chapter-one" class="btn">Read chapter one free <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap premise">
+    <div>
+      <div class="kicker mono rv">The Book</div>
+      <h2 class="rv d1">He knows exactly how the system works. <em>That's the problem.</em></h2>
+      <p class="lede rv d2">Nick Varga is thirty-one, well paid, and very good at his job: building the notifications that keep a news app's users afraid enough to stay. On the outside, a success. On the inside, $38,000 in student loans, three cards near the limit, and a phone he checks 150 times a day.</p>
+      <p class="lede rv d3">Then one night he looks down at an alert he designed himself — and everything he sold to millions starts collecting from him.</p>
+    </div>
+    <div class="dossier rv d2">
+      <div class="mono" style="margin-bottom:24px;color:var(--red)">Subject profile</div>
+      <dl>
+        <dt>SUBJECT</dt><dd>NICK VARGA</dd>
+        <dt>AGE</dt><dd>31</dd>
+        <dt>ROLE</dt><dd>ENGAGEMENT ANALYST</dd>
+        <dt>EMPLOYER</dt><dd>TIDEWIRE INC.</dd>
+        <dt>LOCATION</dt><dd>COLUMBUS, OHIO</dd>
+        <dt>PROJECT</dt><dd>ALERT+ <span class="redact">CLASSIFIED</span></dd>
+      </dl>
+      <div class="stat"><b>+19%</b><span class="mono" style="line-height:1.7">Avg. time in app<br>after Alert+</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="cages">
+      <article class="cage rv">
+        <img src="assets/screen.jpg" alt="A hand holding a glowing phone at night" loading="lazy">
+        <div class="bars"></div>
+        <div class="inner"><span class="mono num">Part I · Cage 01</span><div><h3>The Screen.</h3><p>Fear converts. Anger converts. Nick turns that into a feature.</p></div></div>
+      </article>
+      <article class="cage rv d1">
+        <img src="assets/pill.jpg" alt="Prescription pill bottles spilling tablets" loading="lazy">
+        <div class="bars"></div>
+        <div class="inner"><span class="mono num">Part II · Cage 02</span><div><h3>The Pill.</h3><p>A back injury. A prescription. Then a refill, and another.</p></div></div>
+      </article>
+      <article class="cage rv d2">
+        <img src="assets/money.jpg" alt="Banknotes catching fire" loading="lazy">
+        <div class="bars"></div>
+        <div class="inner"><span class="mono num">Part III · Cage 03</span><div><h3>The Debt.</h3><p>Cards, pay-later, a brother's bets. Interest that never sleeps.</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="bg"></div>
+  <blockquote class="rv">“Don't look for the conspiracy. Look for who gets paid.”</blockquote>
+  <cite class="mono rv d1">— Ruth Halloran, former investigative reporter · <em>Unplugged</em></cite>
+</section>
+
+<section id="real">
+  <div class="wrap real">
+    <div>
+      <div class="kicker mono rv">What's Real</div>
+      <h2 class="rv d1">A novel. Built on <em>real incentives.</em></h2>
+      <p class="lede rv d2">Nick isn't real. Tidewire isn't real. But every cage he falls into was built by forces you can look up. The afterword shows you exactly where — with sources.</p>
+      <div class="fiction-note rv d3"><span class="mono" style="color:var(--gold)">A note on fiction</span><br>Unplugged is a work of fiction. Names, characters and companies — including Tidewire — are invented. The systems behind them are not.</div>
+    </div>
+    <div class="page rv d2">
+      <div class="mono">Afterword</div>
+      <h3>What's Real</h3>
+      <ol>
+        <li>How apps are built to hold attention</li>
+        <li>Who bought the local newspapers</li>
+        <li>How painkillers were marketed</li>
+        <li>Medical bills, and how to fight them</li>
+        <li>The math of the minimum payment</li>
+        <li>Pay-later apps and payday loans</li>
+      </ol>
+      <div class="src">sources included</div>
+    </div>
+  </div>
+</section>
+
+<section id="chapter-one">
+  <div class="wrap signup">
+    <div class="phone rv"><video src="assets/unplugged-teaser.mp4" muted loop playsinline autoplay preload="metadata"></video></div>
+    <div>
+      <div class="kicker mono rv">Chapter One · “Push”</div>
+      <h2 class="rv d1">6:47 AM. <em>Fourteen new alerts.</em></h2>
+      <p class="lede rv d2">Read Nick's first morning free. If it feels familiar, you'll want to see how it ends.</p>
+      <div class="notif rv d2"><div class="ic">DV</div><div><small>DAMON VORELL · NOW</small><strong>Chapter one is waiting.</strong></div></div>
+      <!-- TODO: connect to an email service (MailerLite / Kit / Beehiiv) — set action + field name -->
+      <form id="signup" class="rv d3" action="#" method="post" novalidate>
+        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
+        <button class="btn" type="submit">Send me chapter one</button>
+      </form>
+      <p class="form-note rv d3">One email with the chapter, then occasional updates on the launch. No spam. Unsubscribe anytime.</p>
+      <p class="thanks" id="thanks">Check your inbox. The file is on its way.</p>
+      <p class="mono rv d3" style="margin-top:44px"><span style="color:var(--gold)">Coming soon</span> &nbsp;·&nbsp; Amazon Kindle &amp; paperback</p>
+    </div>
+  </div>
+</section>
+
+<section id="author" style="padding-top:40px">
+  <div class="wrap author">
+    <svg class="seal rv" style="color:var(--gold)"><use href="#eye"/></svg>
+    <div>
+      <div class="kicker mono rv">The Author</div>
+      <h2 class="rv d1">Damon Vorell</h2>
+      <p class="rv d2">Damon Vorell writes fiction about the systems we live inside — the screens, the pills, the debt — and the ordinary people who build them without ever meaning harm. <em>Unplugged</em> is his debut novel.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="#" class="brand" style="margin-bottom:20px"><svg class="eye" style="color:var(--gold)"><use href="#eye"/></svg>DAMON VORELL</a>
+      <p>Unplugged is a work of fiction. Names, characters, businesses, places and events are either products of the author's imagination or used in a fictitious manner.</p>
+    </div>
+    <div class="mono" style="text-align:right;line-height:2.2">
+      © 2026 Damon Vorell<br>
+      <!-- TODO: publisher name (your LLC) --><span>Published by [Publisher LLC]</span><br>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// header
+const hd=document.querySelector('header');
+addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>40),{passive:true});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// film play overlay
+const v=document.getElementById('vsl'),pl=document.getElementById('play');
+pl.addEventListener('click',()=>{v.play();pl.classList.add('off')});
+v.addEventListener('play',()=>{pl.classList.add('off');v.controls=true});
+// signup (placeholder until an email service is connected)
+document.getElementById('signup').addEventListener('submit',e=>{
+  const f=e.target; if(f.getAttribute('action')!=='#') return;
+  e.preventDefault(); const em=f.email.value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(em)){f.email.focus();f.email.style.borderColor='var(--red)';return}
+  f.style.display='none';document.getElementById('thanks').style.display='block';
+});
+</script>
+</body>
+</html>
