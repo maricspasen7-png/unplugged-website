@@ -4,239 +4,192 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unplugged: a novel by Damon Vorell</title>
-<meta name="description" content="Nick Varga builds the alerts that keep you looking. Then one of them finds him. Unplugged, a novel by Damon Vorell. Coming soon to Kindle and paperback.">
+<meta name="description" content="He built the alert nobody can ignore. Then it was his turn to look. Unplugged, a novel by Damon Vorell. Coming soon to Kindle and paperback.">
 <meta property="og:type" content="book">
 <meta property="og:title" content="Unplugged: a novel by Damon Vorell">
 <meta property="og:description" content="He built the alert nobody can ignore. Then it was his turn to look.">
-<meta property="og:image" content="https://maricspasen7-png.github.io/unplugged-website/assets/cover.jpg">
+<meta property="og:image" content="https://maricspasen7-png.github.io/unplugged-website/assets/hero.jpg">
 <meta property="og:url" content="https://maricspasen7-png.github.io/unplugged-website/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#eeeae1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23ff4226'/%3E%3Cpath d='M10 32Q32 8 54 32Q32 56 10 32Z' fill='none' stroke='%23faf4ea' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23faf4ea'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#050508">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23ff3b20'/%3E%3Cpath d='M10 32Q32 8 54 32Q32 56 10 32Z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#eeeae1;--card:#f8f5ee;--ink:#12100f;--mute:#66605a;--line:#cfc9bd;--red:#ff4226;--red-t:#c42a12;--cream:#faf4ea;
---sans:Archivo,"Helvetica Neue",Arial,sans-serif;--serif:Newsreader,Georgia,serif}
+:root{--bg:#050508;--up:#0f0e13;--line:#2a272d;--ink:#f4ece0;--mute:#b3aaa2;--red:#ff4a2e;--serif:"Instrument Serif",Georgia,serif;--sans:Archivo,"Helvetica Neue",Arial,sans-serif;--pad:clamp(20px,6vw,96px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{background:var(--paper);color:var(--ink);font:400 1.125rem/1.6 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%;height:auto}a{color:inherit}
-:focus-visible{outline:3px solid var(--red-t);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
-h1,h2,h3{font-family:var(--sans);font-weight:900;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
-h2{font-size:clamp(2.2rem,5vw,4rem)}
-section{padding:clamp(72px,10vw,136px) 0}
-.ui{font-family:var(--sans);font-size:.95rem;line-height:1.45}
-.mute{color:var(--mute)}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 1.125rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.9rem,6.4vw,6rem)}
+em{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border:0;border-radius:99px;background:var(--red);color:#140302;font:700 1.06rem var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:0 0 44px -6px rgba(255,60,30,.55);transition:background .2s,box-shadow .2s}
+.btn:hover{background:#ff7a5e;box-shadow:0 0 70px 0 rgba(255,60,30,.6)}
+.soft{color:var(--mute)}
 /* header */
-header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;gap:30px;height:68px;font:500 .95rem var(--sans)}
-.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.12rem;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
-.ic{width:36px;height:36px;border-radius:9px;background:var(--red);color:var(--cream);display:grid;place-items:center;flex:none;font:700 1rem var(--sans)}
-.ic svg{width:78%}
-nav a.l{text-decoration:none}nav a.l:hover{text-decoration:underline;text-underline-offset:5px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:14px;background:var(--ink);color:var(--cream);font:700 1rem var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s}
-.btn:hover{background:var(--red-t)}nav .btn{min-height:42px;padding:0 18px;border-radius:11px;font-size:.92rem}
+header{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:26px var(--pad);font-weight:600}
+header a{color:var(--ink);text-decoration:none;display:flex;gap:11px;align-items:center}header svg{width:34px;height:34px;color:var(--red)}
 /* hero */
-.hero{padding:clamp(36px,5vw,72px) 0 clamp(64px,8vw,110px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(40px,7vw,104px);align-items:center}
-.stage{perspective:1700px;display:grid;place-items:center;padding:20px 0 40px}
-.book{position:relative;width:min(390px,74vw);aspect-ratio:2/3;transform-style:preserve-3d;transform:rotateY(var(--ry,-24deg)) rotateX(var(--rx,3deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.book>*{position:absolute}
-.front{inset:0;transform:translateZ(22px);border-radius:2px 5px 5px 2px;overflow:hidden}
-.front img{width:100%;height:100%;object-fit:cover}
-.front::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.18) 2.5%,rgba(0,0,0,.14) 5%,transparent 9%,transparent 70%,rgba(255,255,255,.12))}
-.pages{top:1%;right:0;width:44px;height:98%;transform:translateX(20px) rotateY(90deg);background:repeating-linear-gradient(90deg,#f5efe2 0 2px,#d8d0c0 2px 3px)}
-.back{inset:0;transform:translateZ(-22px);background:#b92a12;border-radius:4px;box-shadow:-34px 44px 70px 4px rgba(40,18,10,.42)}
-.hero h1{font-size:clamp(2.7rem,5.7vw,5rem)}
-.by{font:600 1.05rem var(--sans);margin-bottom:18px}
-.pitch{font-size:1.3rem;line-height:1.5;margin:24px 0 30px;max-width:34em}
-.formats{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;max-width:540px}
-.formats legend{font:700 .95rem var(--sans);margin-bottom:10px}
-.formats label{position:relative;cursor:pointer}
-.formats input{position:absolute;opacity:0;inset:0}
-.formats span{display:block;padding:15px 18px;border:2px solid var(--line);border-radius:14px;background:var(--card);font:700 1.05rem/1.35 var(--sans)}
-.formats small{display:block;font-weight:400;font-size:.9rem;color:var(--mute)}
-.formats input:checked+span{border-color:var(--ink)}
-.formats input:focus-visible+span{outline:3px solid var(--red-t);outline-offset:3px}
-form.sign{display:flex;gap:10px;max-width:540px;margin-top:14px}
-.sign [type=email]{flex:1;min-width:0;height:54px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:0 18px;font:500 1.05rem var(--sans);color:var(--ink)}
-.sign input::placeholder{color:#756e66}
-.sign input[aria-invalid=true]{border-color:var(--red-t)}
-.note{max-width:540px;margin-top:12px;font:400 .92rem/1.45 var(--sans);color:var(--mute);min-height:2.7em}
-.note.msg{color:var(--ink);font-weight:600}
-/* story */
-.story{background:var(--ink);color:var(--cream)}
-.story .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(48px,8vw,120px);align-items:center}
-.story p{margin-top:24px;font-size:1.28rem;line-height:1.58;color:#dcd5ca;max-width:33em}
-.lock{background:#1d1a19;border-radius:44px;padding:44px 18px 26px;max-width:420px;width:100%;margin-inline:auto;min-height:640px}
-.lock time{display:block;text-align:center;font:600 5.6rem/1 var(--sans);letter-spacing:-.05em}
-.lock .day{text-align:center;font:500 1.05rem var(--sans);margin-bottom:6px;color:#dcd5ca}
-.lock ul{list-style:none;margin-top:32px;display:flex;flex-direction:column;gap:9px}
-.n{display:flex;gap:13px;align-items:center;background:#353130;border-radius:20px;padding:13px 15px;font:500 1rem/1.3 var(--sans)}
-.n.t{background:#5a211a}.n b{display:block;font-size:.84rem;color:#c9c1b7;font-weight:600}.n.t b{color:#ffb3a5}
-.n .ic{width:40px;height:40px}.n .g{background:#1f7f55}.n .b{background:#2c5fcd}.n .j{background:#9c5836;border-radius:50%}.n .d{background:#66636d;border-radius:50%}
-.js .n{opacity:0;transform:translateY(-22px) scale(1.05)}.js .play .n{opacity:1;transform:none;transition:opacity .15s,transform .5s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--i)*.42s)}
-/* parts */
-.parts{margin-top:52px;border-top:2px solid var(--ink)}
-.parts details{border-bottom:1px solid var(--line)}
-.parts summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) 32px;gap:28px;align-items:center;padding:28px 0}
-summary::-webkit-details-marker{display:none}
-.parts h3{font-size:clamp(1.9rem,4vw,3.2rem)}
-.pl{width:20px;height:20px;position:relative;justify-self:end}.pl::before,.pl::after{content:"";position:absolute;background:var(--ink);inset:9px 0}.pl::after{transform:rotate(90deg);transition:transform .25s}[open]>summary .pl::after{transform:none}
-.parts ol{list-style:none;columns:2;column-gap:40px;padding:0 0 34px;margin-left:calc(40% - 4px);font:500 1.05rem/1.3 var(--sans)}
-.parts li{display:flex;gap:16px;padding:8px 0;break-inside:avoid}.parts li i{font-style:normal;color:var(--mute);min-width:1.6em;font-variant-numeric:tabular-nums}
-/* people */
-.people{background:var(--card)}
-.people dl{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px}
-.people div.p{padding:24px 0;border-top:1px solid var(--line)}
-.people dt{font:900 1.5rem/1.1 var(--sans);letter-spacing:-.025em}.people dd{margin-top:8px}
+.hero{position:relative;min-height:min(100svh,1080px);display:flex;align-items:center;overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,8,.88) 0,rgba(5,5,8,.62) 36%,transparent 58%),linear-gradient(0deg,var(--bg) 0,transparent 24%)}
+#rain{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.5}
+.copy{position:relative;z-index:2;padding:110px var(--pad) 70px;width:min(850px,64vw)}
+h1{font-size:clamp(3.4rem,7.2vw,7.3rem);line-height:.94}
+.copy p{font-size:clamp(1.15rem,1.5vw,1.4rem);margin:26px 0 34px;max-width:29em;color:#ddd4c9}
+.copy small{display:block;margin-top:20px;font-size:1rem;color:var(--mute)}
+/* alert */
+.alert{position:fixed;z-index:40;top:18px;left:50%;width:min(430px,calc(100% - 28px));display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:#3a0f0b;color:#fff;font:500 1.05rem/1.3 var(--sans);text-align:left;cursor:pointer;transform:translate(-50%,-160%);transition:transform .6s cubic-bezier(.2,1.35,.4,1),visibility .6s;visibility:hidden;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+.alert.on{transform:translate(-50%,0);visibility:visible}
+.alert i{width:46px;height:46px;border-radius:12px;background:#ff3b20;display:grid;place-items:center;font:700 1.35rem var(--sans);flex:none}
+.alert b{display:block;font-size:.88rem;font-weight:600;color:#ffb5a7}.alert u{margin-left:auto;align-self:flex-start;text-decoration:none;font-size:.88rem;color:#d9a9a0}
+/* film */
+.film{padding:clamp(56px,7vw,110px) var(--pad) clamp(70px,8vw,130px);text-align:center}
+.player{position:relative;max-width:1180px;margin:clamp(32px,4vw,56px) auto clamp(30px,3.4vw,46px);aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line),0 30px 140px -30px rgba(255,60,30,.38)}
+.player video{width:100%;height:100%;display:block}
+.play{position:absolute;inset:0;width:100%;border:0;background:rgba(5,5,8,.22);color:var(--ink);cursor:pointer;display:grid;place-content:center;justify-items:center;gap:18px;font:600 1.1rem var(--sans);text-shadow:0 1px 12px #000;transition:background .2s}
+.play:hover{background:rgba(5,5,8,.04)}.play i{width:clamp(76px,8vw,108px);aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 70px rgba(255,60,30,.7)}.play svg{width:38%;margin-left:8%;fill:#140302}
+.play[hidden]{display:none}.play:focus-visible{outline-offset:-8px}
+.cta{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap}.watch{color:var(--ink);font-weight:600;text-underline-offset:6px}
+/* road */
+.road{position:relative;min-height:min(92vh,960px);display:flex;align-items:center;overflow:hidden}
+.road img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:72% 50%}
+.road::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,8,.9) 0,rgba(5,5,8,.66) 38%,transparent 62%),linear-gradient(180deg,var(--bg) 0,transparent 26%,transparent 76%,var(--bg))}
+.road div{position:relative;z-index:1;padding:90px var(--pad);width:min(820px,60vw)}
+.road p{margin-top:26px;font-size:1.25rem;color:#ddd4c9;max-width:30em}
+/* cages */
+.cages{padding:clamp(80px,10vw,150px) var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,26px);margin-top:clamp(40px,5vw,72px)}
+.cage>img{border-radius:22px}
+.cage img{aspect-ratio:4/5;object-fit:cover}
+.cage div{padding:22px 4px 0}
+.cage h3{font-size:clamp(2.3rem,3.4vw,3.3rem)}.cage p{margin-top:10px;color:#d3cac0;line-height:1.45}
 /* real */
-.real .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,8vw,120px)}
-.real p{margin-top:24px;font-size:1.22rem;max-width:32em}
-.real ul{list-style:none;border-top:2px solid var(--ink);align-self:start}
-.real li{padding:17px 0;border-bottom:1px solid var(--line);font:600 1.12rem/1.35 var(--sans)}
-blockquote{background:var(--red);padding:clamp(80px,11vw,150px) 0}
-blockquote p{font:900 clamp(2.3rem,6.6vw,5.6rem)/.98 var(--sans);letter-spacing:-.04em;text-wrap:balance}
-blockquote footer{margin-top:28px;font:600 1.05rem var(--sans)}
-/* faq */
-.faq .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:48px}
-.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:21px 0;font:700 1.15rem/1.3 var(--sans)}.faq details p{padding:0 44px 24px 0}
-.end{background:var(--ink);color:var(--cream)}
-.end .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(36px,7vw,100px);align-items:center}
-.end img{width:clamp(170px,23vw,280px);border-radius:3px}
-.end p{margin-top:18px;max-width:32em;color:#dcd5ca}.end .sign{margin-top:28px}.end .btn{background:var(--red);color:var(--ink)}.end .btn:hover{background:var(--cream)}.end .note{color:#b9b1a6}.end .note.msg{color:var(--cream)}
-.foot{background:var(--ink);color:#b9b1a6;padding:34px 0 44px;border-top:1px solid #35302d;font:400 .92rem/1.5 var(--sans)}
-.foot .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}.foot p{max-width:62ch}
+.real{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(36px,6vw,100px);padding-right:var(--pad)}
+.real img{height:100%;min-height:560px;object-fit:cover;object-position:30% 50%;filter:brightness(1.5);mask:linear-gradient(90deg,#000 80%,transparent),linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+.real p{margin-top:24px;font-size:1.2rem;color:#ddd4c9;max-width:30em}
+/* buy */
+.buy{padding:clamp(90px,11vw,170px) var(--pad) clamp(80px,9vw,130px)}
+.buy>h2{text-align:center}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,26px);max-width:1060px;margin:clamp(40px,5vw,68px) auto 0;border:0}
+.shop label{position:relative;cursor:pointer;display:block;border-radius:24px;overflow:hidden;background:var(--up);border:2px solid var(--line);transition:border-color .2s}
+.shop label:hover{border-color:#5b4f50}.shop label:has(:checked){border-color:var(--red)}.shop label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.shop input{position:absolute;opacity:0}
+.shop span{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px 24px;color:var(--mute)}
+.shop b{font:400 2.1rem/1 var(--serif);color:var(--ink)}
+.action{max-width:1060px;margin:26px auto 0;text-align:center}
+form{display:flex;gap:12px;max-width:640px;margin:0 auto}
+[type=email]{flex:1;min-width:0;height:58px;border-radius:99px;border:2px solid #4a4448;background:var(--up);color:var(--ink);padding:0 26px;font:500 1.1rem var(--sans)}
+[type=email]::placeholder{color:#a0968f}[aria-invalid=true]{border-color:var(--red)}
+.note{margin-top:16px;font-size:1rem;color:var(--mute);min-height:1.6em}.note.msg{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);padding:38px var(--pad) 52px;color:var(--mute);font-size:.95rem;display:flex;justify-content:space-between;gap:24px 60px;flex-wrap:wrap}footer p{max-width:70ch}
 .bar{display:none}
-@media(max-width:860px){
- nav a.l{display:none}
- .hero .wrap,.story .wrap,.real .wrap,.faq .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}
- .book{width:min(220px,48vw)}.stage{padding:4px 0 34px}
- .people dl{grid-template-columns:1fr}
- .parts summary{grid-template-columns:1fr 24px;gap:8px 16px}.parts summary p{grid-column:1;grid-row:2}.pl{grid-column:2;grid-row:1}
- .parts ol{margin:0;columns:1}
- .lock{min-height:0}
- .bar{display:flex;position:fixed;inset:auto 0 0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;gap:12px;font:700 1rem/1.2 var(--sans);transform:translateY(110%);transition:transform .25s;visibility:hidden}
- .bar.on{transform:none;visibility:visible}.bar img{width:32px}.bar small{display:block;font-weight:400;color:var(--mute)}.bar .btn{min-height:46px;margin-left:auto}
- .foot{padding-bottom:110px}
+@media(max-width:820px){
+ header{padding-block:18px}
+ .hero{display:block;min-height:0}.hero picture{position:relative;display:block;inset:auto}.hero picture img{position:static;height:auto;aspect-ratio:1080/1180;object-position:50% 60%}
+ .hero::after{display:none}.hero picture::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,8,.45) 0,transparent 20%,transparent 66%,var(--bg) 99%)}
+ .alert{top:auto;bottom:4px;padding-block:10px;transform:translate(-50%,160%)}
+ .copy{width:auto;padding:0 var(--pad) 56px;margin-top:-18px}h1{font-size:clamp(3.1rem,14.5vw,4.6rem)}.copy p{margin:20px 0 26px}.copy .btn{width:100%}.watch{margin:4px auto 0}
+ .film{padding-inline:0}.film h2{padding:0 var(--pad)}.player{border-radius:0}.play{gap:10px;font-size:1rem}.film>.btn{width:calc(100% - 2*var(--pad))}.copy small{text-align:center}
+ .road{display:block;min-height:0}.road img{position:static;aspect-ratio:1;height:auto;object-position:84% 50%}.road::after{background:linear-gradient(180deg,var(--bg) 0,transparent 14%,transparent 38%,var(--bg) 58%)}.road div{width:auto;padding:0 var(--pad) 30px;margin-top:-40px}
+ .grid{grid-template-columns:1fr;gap:44px}.cage img{aspect-ratio:1/1.02;object-position:50% 40%}
+ .real{grid-template-columns:1fr;padding:0;gap:26px}.real img{min-height:0;aspect-ratio:1.15;mask:linear-gradient(transparent,#000 14%,#000 76%,transparent)}.real div{padding:0 var(--pad)}
+ .shop span{flex-direction:column;align-items:flex-start;gap:6px;padding:16px}.shop b{font-size:1.7rem}
+ form{flex-direction:column}[type=email]{flex:none}
+ .bar{display:block;position:fixed;inset:auto 0 0;z-index:30;padding:28px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 60%,transparent);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}.bar.on{transform:none;visibility:visible}.bar .btn{width:100%}
 }
-@media(max-width:460px){form.sign{flex-direction:column}.sign [type=email]{flex:none}.wrap{width:calc(100% - 36px)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}#rain{display:none}}
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eye" viewBox="0 0 48 48"><path d="M5 24Q24 5 43 24Q24 43 5 24Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/><circle cx="24" cy="24" r="6.5" fill="currentColor"/></symbol></svg>
-
-<header><nav class="wrap" aria-label="Main">
-  <a class="logo" href="#top"><span class="ic"><svg aria-hidden="true"><use href="#eye"/></svg></span>Unplugged</a>
-  <a class="l" href="#story">The story</a><a class="l" href="#inside">Inside the book</a><a class="l" href="#real">What’s real</a><a class="l" href="#faq">FAQ</a>
-  <a class="btn" href="#get" data-cta>Get notified</a>
-</nav></header>
-
+<button class="alert" id="alert" type="button"><i>T</i><span><b>Tidewire Alert+</b>Don’t look away.</span><u>now</u></button>
+<header>
+  <a href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24Q24 4 44 24Q24 44 4 24Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><circle cx="24" cy="24" r="6.5" fill="currentColor"/></svg>Damon Vorell</a>
+</header>
 <main id="top">
-<section class="hero"><div class="wrap">
-  <div class="stage" id="stage"><div class="book" id="book"><div class="back"></div><div class="pages"></div><div class="front"><img src="assets/cover.jpg" width="1000" height="1500" alt="Cover of Unplugged: the title in heavy black type on red, with the author’s name inside a phone notification" fetchpriority="high"></div></div></div>
-  <div id="get">
-    <p class="by">Unplugged, a novel by Damon Vorell</p>
-    <h1>He built the alert nobody can ignore.</h1>
-    <p class="pitch">Nick Varga gets paid to keep you looking at your phone. Then one night, on a dark road, one of his own alerts lights up, and he looks.</p>
-    <fieldset class="formats"><legend>Which format do you want?</legend>
-      <label><input type="radio" name="fmt" value="kindle" checked><span>Kindle<small>Coming soon</small></span></label>
-      <label><input type="radio" name="fmt" value="paperback"><span>Paperback<small>Coming soon</small></span></label>
-    </fieldset>
-    <div data-buy></div>
+<section class="hero" id="hero">
+  <picture><source media="(max-width:820px)" srcset="assets/hero-m.jpg"><img src="assets/hero.jpg" alt="Unplugged, a hardcover novel, standing on wet asphalt at night with city lights behind it" fetchpriority="high"></picture>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="copy">
+    <h1>He built the alert nobody can <em>ignore.</em></h1>
+    <p>Nick Varga gets paid to keep you looking at your phone. One night, on a dark road, one of his own alerts lights up.</p>
+    <div class="cta"><a class="btn" href="#get" data-cta>Be first to read it</a><a class="watch" id="watch" href="#film">Watch the film</a></div>
+    <small>Coming soon to Kindle and paperback</small>
   </div>
-</div></section>
+</section>
 
-<section class="story" id="story"><div class="wrap">
-  <div>
-    <h2>It starts with a glance.</h2>
-    <p>At thirty-one, Nick has the salary, the leased car and the apartment with a view. He also has $38,000 in student loans, three cards near the limit and a phone he checks 150 times a day.</p>
-    <p>His job at the news app Tidewire is to find out what keeps people staring. The answer is fear. So he turns fear into a feature, calls it Alert+, and gets promoted.</p>
-    <p>Then comes the crash. The crash brings a prescription, the prescription brings a refill, and the bills bring everything else. The man who knew exactly how the system works is now its best customer.</p>
+<section class="film" id="film">
+  <h2>Somebody is paid to make you <em>look.</em></h2>
+  <div class="player"><video id="vsl" src="assets/unplugged-film.mp4" poster="assets/film-poster.jpg" preload="none" playsinline></video>
+  <button class="play" id="play" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5l16 9.5-16 9.5z"/></svg></i>Play with sound, 1:23</button></div>
+  <a class="btn" href="#get" data-cta>Be first to read it</a>
+</section>
+
+<section class="road">
+  <img src="assets/road.jpg" alt="A phone with a shattered screen on a wet road. The alert on it reads: Are you still there?" loading="lazy">
+  <div><h2>Then it was his turn to look.</h2>
+  <p>The crash brings a prescription. The prescription brings a refill. The bills bring everything else. The man who knew exactly how the system works is now its best customer.</p></div>
+</section>
+
+<section class="cages">
+  <h2>Three cages. <em>One way out.</em></h2>
+  <div class="grid">
+    <article class="cage"><img src="assets/screen.jpg" alt="Rows of phones glowing red" loading="lazy"><div><h3>The Screen</h3><p>Fear keeps people watching. Nick turns it into a feature.</p></div></article>
+    <article class="cage"><img src="assets/pill.jpg" alt="A pill bottle labelled Varga, Nick, with tablets spilled around it" loading="lazy"><div><h3>The Pill</h3><p>Thirty days of relief, and a doctor with no time to ask.</p></div></article>
+    <article class="cage"><img src="assets/debt.jpg" alt="Shrinking stacks of coins in front of a credit card" loading="lazy"><div><h3>The Debt</h3><p>Minimum payments, quick loans and his brother’s bets.</p></div></article>
   </div>
-  <div class="lock" id="lock" role="img" aria-label="Nick’s lock screen, filling with alerts from Tidewire, his pharmacy, his bank, his brother and Jess">
-    <div class="day">Monday</div><time>6:47</time>
-    <ul aria-hidden="true">
-      <li class="n t" style="--i:5"><span class="ic">T</span><span><b>Tidewire Alert+</b>Are you still there?</span></li>
-      <li class="n" style="--i:4"><span class="ic j">J</span><span><b>Jess</b>how many are you taking</span></li>
-      <li class="n" style="--i:3"><span class="ic d">D</span><span><b>Danny</b>need 400. just til friday</span></li>
-      <li class="n" style="--i:2"><span class="ic b">$</span><span><b>Card Services</b>Minimum payment is past due</span></li>
-      <li class="n" style="--i:1"><span class="ic g">Rx</span><span><b>Pharmacy</b>Your refill is ready</span></li>
-      <li class="n t" style="--i:0"><span class="ic">T</span><span><b>Tidewire Alert+</b>Don’t look away.</span></li>
-    </ul>
-  </div>
-</div></section>
+</section>
 
-<section id="inside"><div class="wrap">
-  <h2>Three cages and a way out.</h2>
-  <div class="parts">
-    <details open><summary><h3>The Screen</h3><p>Nick learns that fear converts, and builds the feature that proves it.</p><span class="pl"></span></summary><ol><li><i>1</i>Push</li><li><i>2</i>Engagement</li><li><i>3</i>The Neighbor</li><li><i>4</i>Fear Converts</li><li><i>5</i>Sunday Dinner</li><li><i>6</i>The Number</li><li><i>7</i>Ruth’s Files</li><li><i>8</i>Notification</li></ol></details>
-    <details><summary><h3>The Pill</h3><p>A back injury, thirty days of relief, and a doctor with no time to ask.</p><span class="pl"></span></summary><ol><li><i>9</i>ER</li><li><i>10</i>Thirty Days</li><li><i>11</i>Refill</li><li><i>12</i>Brooke</li><li><i>13</i>The Bill</li><li><i>14</i>Counting</li><li><i>15</i>Withdrawal</li><li><i>16</i>A Friend of a Friend</li></ol></details>
-    <details><summary><h3>The Debt</h3><p>Minimum payments, his brother’s bets, and a feed that finally seems to understand him.</p><span class="pl"></span></summary><ol><li><i>17</i>Minimum Payment</li><li><i>18</i>Pay in Four</li><li><i>19</i>Danny’s Hole</li><li><i>20</i>The Rabbit Hole</li><li><i>21</i>Recommended for You</li><li><i>22</i>Ruth’s Rule</li><li><i>23</i>Blue</li></ol></details>
-    <details><summary><h3>The Way Out</h3><p>Nick stops looking for villains and starts following the money.</p><span class="pl"></span></summary><p style="padding-bottom:32px" class="mute">Seven more chapters. We’ll leave those for you to find.</p></details>
-  </div>
-</div></section>
+<section class="real">
+  <img src="assets/table.jpg" alt="The book on a wooden table beside a phone lying face down" loading="lazy">
+  <div><h2>Nick isn’t real. The incentives are.</h2>
+  <p>Tidewire and everyone in it are fiction. The way attention, pills and debt make money is not.</p>
+  <p>The book closes with What’s Real, an afterword that separates the two and lists its sources.</p></div>
+</section>
 
-<blockquote><div class="wrap"><p>Don’t look for the conspiracy. Look for who gets paid.</p><footer>Ruth Halloran, in Unplugged</footer></div></blockquote>
-
-<section class="people"><div class="wrap">
-  <h2>Nobody here thinks they’re the villain.</h2>
-  <dl>
-    <div class="p"><dt>Nick Varga</dt><dd>Engagement analyst. Can’t say no to his boss, his brother or the next purchase.</dd></div>
-    <div class="p"><dt>Ruth Halloran</dt><dd>The neighbor. Thirty years a reporter, until a fund bought her newspaper and closed the newsroom.</dd></div>
-    <div class="p"><dt>Tyler Brandt</dt><dd>VP of Growth at Tidewire. Certain he only gives people what they want.</dd></div>
-    <div class="p"><dt>Jess Moreno</dt><dd>ER nurse and Nick’s ex. Sees where the refills end up, every night shift.</dd></div>
-    <div class="p"><dt>Danny Varga</dt><dd>Nick’s little brother, twenty-two. One good bet away from paying everyone back.</dd></div>
-    <div class="p"><dt>Brooke Sutton</dt><dd>An old college friend in drug sales, with a job offer that would double his salary.</dd></div>
-  </dl>
-</div></section>
-
-<section class="real" id="real"><div class="wrap">
-  <div><h2>Nick is invented. The incentives aren’t.</h2>
-  <p>Tidewire doesn’t exist, and neither does anyone who works there. But the forces that close in on Nick can be looked up.</p>
-  <p>The book ends with an afterword called What’s Real. It separates the fiction from the facts and lists the sources, so you can check them yourself.</p></div>
-  <ul aria-label="Topics in the afterword"><li>How apps are designed to hold your attention</li><li>What happened to local newspapers</li><li>How painkillers were marketed to doctors</li><li>Medical bills, and your right to question them</li><li>The arithmetic of the minimum payment</li><li>Pay-later apps, payday loans and sports betting</li></ul>
-</div></section>
-
-<section class="faq" id="faq" style="padding-top:0"><div class="wrap"><h2>Questions</h2><div>
-  <details><summary>When does it come out?<span class="pl"></span></summary><p>The date isn’t set yet. Leave your email and you’ll hear as soon as it is.</p></details>
-  <details><summary>Is this a true story?<span class="pl"></span></summary><p>No. It’s a novel, and every character and company in it is made up. The afterword covers the real research behind it.</p></details>
-  <details><summary>What kind of book is it?<span class="pl"></span></summary><p>A contemporary novel with the pace of a corporate thriller: first person, present tense, thirty short chapters, some dark humor.</p></details>
-  <details><summary>Is there anything I should know before reading?<span class="pl"></span></summary><p>The story deals directly with opioid addiction, gambling, debt and a serious car crash. The book closes with a page on where to find help.</p></details>
-  <details><summary>Who is Damon Vorell?<span class="pl"></span></summary><p>Damon Vorell is a pen name. Unplugged is the first novel published under it.</p></details>
-</div></div></section>
-
-<section class="end"><div class="wrap"><img src="assets/cover.jpg" width="1000" height="1500" alt="" loading="lazy"><div><h2>One alert worth getting.</h2><p>We’ll write when Unplugged is ready to read.</p><div data-buy></div></div></div></section>
+<section class="buy" id="get">
+  <h2>Choose your copy.</h2>
+  <fieldset class="shop" aria-label="Format">
+    <label><input type="radio" name="fmt" value="kindle" checked><img src="assets/kindle.jpg" alt="" loading="lazy"><span><b>Kindle</b><small>Coming soon</small></span></label>
+    <label><input type="radio" name="fmt" value="paperback"><img src="assets/paper.jpg" alt="" loading="lazy"><span><b>Paperback</b><small>Coming soon</small></span></label>
+  </fieldset>
+  <div class="action" id="action"></div>
+</section>
 </main>
-
-<footer class="foot"><div class="wrap"><p>Unplugged is a work of fiction. Names, characters, businesses, places and events are products of the author’s imagination or used fictitiously.</p><p>© 2026 Damon Vorell</p><!-- TODO: "Published by <LLC name>" --></div></footer>
-<div class="bar" id="bar"><img src="assets/cover.jpg" alt=""><span>Unplugged<small>Coming soon</small></span><a class="btn" href="#get" data-cta>Get notified</a></div>
+<footer><p>Unplugged is a work of fiction. Names, characters, businesses and events are invented or used fictitiously. The story deals with opioid addiction, gambling, debt and a serious car crash. Damon Vorell is a pen name.</p><p>© 2026 Damon Vorell</p><!-- TODO: "Published by <LLC name>" --></footer>
+<div class="bar" id="bar"><a class="btn" href="#get" data-cta>Be first to read it</a></div>
 
 <script>
 /* ---------- LAUNCH SETTINGS ----------
-   buy:    paste the Amazon links here; the email forms turn into buy buttons.
-   signup: form endpoint from MailerLite / Kit (field name: email). */
+   buy:    paste Amazon links; the email form turns into a buy button.
+   signup: form endpoint from MailerLite / Kit (fields: email, format). */
 const SITE={buy:{kindle:"",paperback:""},signup:""};
-const live=SITE.buy.kindle||SITE.buy.paperback, $=(s,r=document)=>[...r.querySelectorAll(s)];
-const fmt=()=>document.querySelector('[name=fmt]:checked').value;
-$('[data-buy]').forEach((el,i)=>{
-  if(live){el.innerHTML='<a class="btn" style="margin-top:16px">Buy on Amazon</a>';return}
-  el.innerHTML=`<form class="sign" method="post" novalidate><input type="email" name="email" placeholder="you@email.com" aria-label="Email address" autocomplete="email" aria-describedby="n${i}" required><input type="hidden" name="format"><button class="btn">Notify me</button></form><p class="note" id="n${i}" role="status">An email when it launches. Unsubscribe anytime.</p>`;
-  const f=el.firstChild,n=el.lastChild; if(SITE.signup)f.action=SITE.signup;
-  f.addEventListener('submit',e=>{const ok=f.email.checkValidity();f.email.setAttribute('aria-invalid',!ok);
-    f.format.value=fmt(); if(ok&&SITE.signup)return; e.preventDefault(); n.classList.add('msg');
-    n.textContent=ok?'Sign-ups aren’t open yet, so nothing was saved. Please check back soon.':'That email doesn’t look right. Check it and try again.'; if(!ok)f.email.focus()});
-});
-if(live){const up=()=>$('[data-buy] a').forEach(a=>a.href=SITE.buy[fmt()]||live);
-  $('[name=fmt]').forEach(r=>{const u=SITE.buy[r.value];r.nextElementSibling.lastChild.textContent=u?'Available now':'Coming soon';r.disabled=!u;r.checked=u===live;r.onchange=up});up();
-  $('[data-cta]').forEach(a=>a.textContent='Buy the book');document.querySelector('#bar small').textContent='Available now'}
-const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){lock.classList.add('play');io.disconnect()}},{threshold:.35});io.observe(lock);
-new IntersectionObserver(e=>bar.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)).observe(document.getElementById('get'));
-if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)document.querySelector('.hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;book.style.setProperty('--ry',-22+x*26+'deg');book.style.setProperty('--rx',2-y*10+'deg')});
+const $=(s,r=document)=>[...r.querySelectorAll(s)],id=s=>document.getElementById(s),live=SITE.buy.kindle||SITE.buy.paperback,act=id('action'),fmt=()=>$('[name=fmt]:checked')[0].value;
+const name={kindle:'Kindle',paperback:'paperback'};
+if(live){
+  act.innerHTML='<a class="btn"></a>';const a=act.firstChild,up=()=>{a.href=SITE.buy[fmt()];a.textContent=`Buy the ${name[fmt()]} edition on Amazon`};
+  $('[name=fmt]').forEach(r=>{const u=SITE.buy[r.value];r.disabled=!u;r.checked=u===live;r.parentNode.querySelector('small').textContent=u?'Available now':'Coming soon';r.onchange=up});up();
+  $('.copy small')[0].textContent='Available now on Amazon';$('[data-cta]').forEach(a=>a.textContent='Get the book');
+}else{
+  act.innerHTML='<form method="post" novalidate><input type="email" name="email" placeholder="you@email.com" aria-label="Email address" aria-describedby="note" autocomplete="email" required><input type="hidden" name="format"><button class="btn"></button></form><p class="note" id="note" role="status">One email when it’s out. Unsubscribe anytime.</p>';
+  const f=act.firstChild,n=id('note'),up=()=>f.querySelector('button').textContent=`Tell me when it’s out ${fmt()==='kindle'?'on':'in'} ${name[fmt()]}`;
+  $('[name=fmt]').forEach(r=>r.onchange=up);up();if(SITE.signup)f.action=SITE.signup;
+  f.addEventListener('submit',e=>{const ok=f.email.checkValidity();f.email.setAttribute('aria-invalid',!ok);f.format.value=fmt();if(ok&&SITE.signup)return;e.preventDefault();n.classList.add('msg');
+    n.textContent=ok?'Sign-ups aren’t open yet, so nothing was saved. Please check back soon.':'That email doesn’t look right. Check it and try again.';if(!ok)f.email.focus()});
+}
+/* film */
+const v=id('vsl'),pb=id('play'),go=()=>{off();v.play()};pb.onclick=go;id('watch').onclick=go;
+v.onplay=()=>{pb.hidden=true;v.controls=true};v.onended=()=>{v.controls=false;v.load();pb.hidden=false};
+/* one alert, once: drops in, leaves by itself or on tap */
+const al=id('alert'),off=()=>al.classList.remove('on');setTimeout(()=>{if(scrollY<innerHeight/2&&v.paused){al.classList.add('on');setTimeout(off,4200)}},2600);al.onclick=off;addEventListener('scroll',()=>{if(scrollY>innerHeight*.4)off()},{passive:true});
+let h=1,g=0;const bar=()=>id('bar').classList.toggle('on',!h&&!g);
+new IntersectionObserver(e=>{h=e[0].isIntersecting;bar()}).observe($('.copy .btn')[0]);new IntersectionObserver(e=>{g=e[0].isIntersecting;bar()}).observe(id('get'));
+/* rain */
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=id('rain'),x=c.getContext('2d');let W,H,D=[],on=1;
+const size=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;D=Array.from({length:Math.min(150,W/9|0)},()=>({x:Math.random()*W*1.1,y:Math.random()*H,z:.3+Math.random()*.7}))};size();addEventListener('resize',size);
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=1;requestAnimationFrame(f)}else on=v}).observe(c);let p=0;
+function f(t){if(!on)return;const d=Math.min(40,t-p)/16;p=t;x.clearRect(0,0,W,H);for(const r of D){r.y+=26*r.z*d;r.x-=2.6*r.z*d;if(r.y>H){r.y=-40;r.x=Math.random()*W*1.1}x.strokeStyle=`rgba(200,215,255,${.34*r.z})`;x.lineWidth=r.z*1.3;x.beginPath();x.moveTo(r.x,r.y);x.lineTo(r.x-3.6*r.z,r.y+36*r.z);x.stroke()}requestAnimationFrame(f)}requestAnimationFrame(f)})();
 </script>
 </body></html>
