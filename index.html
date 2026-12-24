@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unplugged: a novel by Damon Vorell</title>
-<meta name="description" content="He built the alert nobody can ignore. Then it was his turn to look. Unplugged, a novel by Damon Vorell. Coming soon to Kindle and paperback.">
+<meta name="description" content="He built the alert nobody can ignore. Then it was his turn to look. Unplugged, a novel by Damon Vorell. Ebook and audiobook.">
 <meta property="og:type" content="book">
 <meta property="og:title" content="Unplugged: a novel by Damon Vorell">
 <meta property="og:description" content="He built the alert nobody can ignore. Then it was his turn to look.">
@@ -29,8 +29,27 @@ em{color:var(--red)}
 .btn:hover{background:#ff7a5e;box-shadow:0 0 70px 0 rgba(255,60,30,.6)}
 .soft{color:var(--mute)}
 /* header */
-header{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:26px var(--pad);font-weight:600}
+header{position:absolute;inset:40px 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:26px var(--pad);font-weight:600}
 header a{color:var(--ink);text-decoration:none;display:flex;gap:11px;align-items:center}header svg{width:34px;height:34px;color:var(--red)}
+/* ticker */
+.tick{overflow:hidden;background:var(--red);color:#140302;font-weight:700;font-size:.95rem;line-height:40px;height:40px;white-space:nowrap}
+.tick div{display:flex;width:max-content;animation:tick 32s linear infinite}.tick:hover div{animation-play-state:paused}
+.tick ul{display:flex;list-style:none;flex:none}.tick li{padding:0 34px;position:relative}.tick li::after{content:"";position:absolute;right:-3px;top:17px;width:6px;height:6px;border-radius:50%;background:currentColor}
+@keyframes tick{to{transform:translateX(-25%)}}
+/* cart */
+.dock{position:sticky;top:0;height:0;z-index:20}
+.cartbtn{position:absolute;right:var(--pad);top:18px;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,8,12,.82);color:var(--ink);display:grid;place-items:center;cursor:pointer}.cartbtn:hover{border-color:var(--red)}.cartbtn svg{width:23px;height:23px}
+.cartbtn b{position:absolute;top:-5px;right:-5px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#140302;font-size:.82rem;line-height:22px;text-align:center}.cartbtn b[hidden]{display:none}
+dialog{margin:0 0 0 auto;width:min(440px,100%);max-width:none;height:100dvh;max-height:none;border:0;border-left:1px solid var(--line);background:var(--up);color:var(--ink);padding:26px;overflow:auto}
+dialog[open]{animation:slide .3s cubic-bezier(.2,.8,.3,1)}@keyframes slide{from{transform:translateX(100%)}}
+dialog::backdrop{background:rgba(0,0,0,.66)}
+.top{display:flex;justify-content:space-between;align-items:center}.top h2{font-size:2.3rem}
+.x{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:1.9rem;line-height:1;cursor:pointer;margin-right:-10px}
+#pic{border-radius:16px;margin:18px 0;aspect-ratio:3/2;object-fit:cover}
+.opt{display:flex;align-items:center;gap:12px;padding:15px 16px;border:2px solid var(--line);border-radius:14px;margin-bottom:10px;cursor:pointer;font-weight:600}
+.opt:has(:checked){border-color:var(--red)}.opt:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}.opt input{accent-color:var(--red);width:19px;height:19px;flex:none}.opt span{margin-left:auto}
+.pay{width:100%;margin-top:14px}.under{text-align:center;font-size:.95rem;color:var(--mute);margin-top:14px}.under[role=status]{color:var(--ink)}
+.rm{display:block;margin:10px auto 0;padding:10px;border:0;background:none;color:var(--mute);font:500 .95rem var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 /* hero */
 .hero{position:relative;min-height:min(100svh,1080px);display:flex;align-items:center;overflow:hidden}
 .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
@@ -73,38 +92,40 @@ h1{font-size:clamp(3.4rem,7.2vw,7.3rem);line-height:.94}
 /* buy */
 .buy{padding:clamp(90px,11vw,170px) var(--pad) clamp(80px,9vw,130px)}
 .buy>h2{text-align:center}
-.shop{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,26px);max-width:1060px;margin:clamp(40px,5vw,68px) auto 0;border:0}
-.shop label{position:relative;cursor:pointer;display:block;border-radius:24px;overflow:hidden;background:var(--up);border:2px solid var(--line);transition:border-color .2s}
-.shop label:hover{border-color:#5b4f50}.shop label:has(:checked){border-color:var(--red)}.shop label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
-.shop input{position:absolute;opacity:0}
-.shop span{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px 24px;color:var(--mute)}
-.shop b{font:400 2.1rem/1 var(--serif);color:var(--ink)}
-.action{max-width:1060px;margin:26px auto 0;text-align:center}
-form{display:flex;gap:12px;max-width:640px;margin:0 auto}
-[type=email]{flex:1;min-width:0;height:58px;border-radius:99px;border:2px solid #4a4448;background:var(--up);color:var(--ink);padding:0 26px;font:500 1.1rem var(--sans)}
-[type=email]::placeholder{color:#a0968f}[aria-invalid=true]{border-color:var(--red)}
-.note{margin-top:16px;font-size:1rem;color:var(--mute);min-height:1.6em}.note.msg{color:var(--ink);font-weight:600}
+.shop{display:grid;grid-template-columns:1fr 1.16fr 1fr;align-items:center;gap:clamp(12px,1.6vw,24px);max-width:1120px;margin:clamp(40px,5vw,64px) auto 0}
+.item{position:relative;border-radius:24px;overflow:hidden;background:var(--up);border:2px solid var(--line)}
+.item img{aspect-ratio:1.12;object-fit:cover}
+.item.best img{aspect-ratio:1.3}.item.best{border-color:var(--red);box-shadow:0 0 90px -20px rgba(255,60,30,.55)}
+.tag{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--red);color:#140302;font-weight:700;font-size:.95rem;line-height:1;padding:9px 16px;border-radius:99px;white-space:nowrap}
+.info{padding:20px 22px 22px;text-align:center}.info h3{font-size:2rem}
+.price{font-weight:700;font-size:1.7rem;line-height:1.2;margin:8px 0 16px}.price s{font-weight:500;font-size:1.1rem;color:var(--mute);margin-left:8px}
+.info .btn{width:100%;min-height:52px;padding:0 16px}.item:not(.best) .btn{background:#2b262d;color:var(--ink);box-shadow:none}.item:not(.best) .btn:hover{background:#3b343d}
 footer{border-top:1px solid var(--line);padding:38px var(--pad) 52px;color:var(--mute);font-size:.95rem;display:flex;justify-content:space-between;gap:24px 60px;flex-wrap:wrap}footer p{max-width:70ch}
 .bar{display:none}
 @media(max-width:820px){
  header{padding-block:18px}
- .hero{display:block;min-height:0}.hero picture{position:relative;display:block;inset:auto}.hero picture img{position:static;height:auto;aspect-ratio:1080/1180;object-position:50% 60%}
+ .hero{display:block;min-height:0}.hero picture{position:relative;display:block;inset:auto}.hero picture img{position:static;height:auto;aspect-ratio:1080/1240;object-position:50% 0}
  .hero::after{display:none}.hero picture::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,8,.45) 0,transparent 20%,transparent 66%,var(--bg) 99%)}
  .alert{top:auto;bottom:4px;padding-block:10px;transform:translate(-50%,160%)}
- .copy{width:auto;padding:0 var(--pad) 56px;margin-top:-18px}h1{font-size:clamp(3.1rem,14.5vw,4.6rem)}.copy p{margin:20px 0 26px}.copy .btn{width:100%}.watch{margin:4px auto 0}
+ .copy{width:auto;padding:0 var(--pad) 56px;margin-top:-18px}body{font-size:1rem}h1{font-size:clamp(2.4rem,11vw,3.6rem)}h2{font-size:clamp(2.1rem,9vw,3rem)}.copy p{margin:14px 0 20px;font-size:1.06rem}.btn{min-height:54px}.copy .btn{width:100%}.watch{margin:4px auto 0}
  .film{padding-inline:0}.film h2{padding:0 var(--pad)}.player{border-radius:0}.play{gap:10px;font-size:1rem}.film>.btn{width:calc(100% - 2*var(--pad))}.copy small{text-align:center}
  .road{display:block;min-height:0}.road img{position:static;aspect-ratio:1;height:auto;object-position:84% 50%}.road::after{background:linear-gradient(180deg,var(--bg) 0,transparent 14%,transparent 38%,var(--bg) 58%)}.road div{width:auto;padding:0 var(--pad) 30px;margin-top:-40px}
- .grid{grid-template-columns:1fr;gap:44px}.cage img{aspect-ratio:1/1.02;object-position:50% 40%}
+ .grid{gap:10px;margin-top:26px}.cage>img{border-radius:14px}.cage div{padding:10px 0 0;text-align:center}.cage h3{font-size:1.4rem}.cages{padding-block:56px}
  .real{grid-template-columns:1fr;padding:0;gap:26px}.real img{min-height:0;aspect-ratio:1.15;mask:linear-gradient(transparent,#000 14%,#000 76%,transparent)}.real div{padding:0 var(--pad)}
- .shop span{flex-direction:column;align-items:flex-start;gap:6px;padding:16px}.shop b{font-size:1.7rem}
- form{flex-direction:column}[type=email]{flex:none}
+ .buy{padding:56px 16px}.shop{grid-template-columns:1fr;gap:12px;margin-top:24px}
+ .item{display:grid;grid-template-columns:112px 1fr;border-radius:18px}.item img{height:100%;aspect-ratio:auto;min-height:118px;position:absolute;width:112px}.item .info{grid-column:2}
+ .info{padding:12px 14px;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 10px}.info h3{font-size:1.45rem}.price{margin:0;font-size:1.15rem;text-align:right}.price s{display:none}.info .btn{grid-column:1/-1;min-height:44px;font-size:1rem}
+ .tag{position:static;transform:none;grid-column:1/-1;justify-self:stretch;border-radius:0;text-align:center;padding:7px;font-size:.88rem}.item.best img{top:28px;height:calc(100% - 28px);object-fit:contain;aspect-ratio:auto}
+ .cartbtn{right:16px;top:12px;width:46px;height:46px}.tick{font-size:.88rem}dialog{padding:18px}#pic{aspect-ratio:2}.road p,.real p{font-size:1.06rem;margin-top:16px}
  .bar{display:block;position:fixed;inset:auto 0 0;z-index:30;padding:28px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 60%,transparent);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}.bar.on{transform:none;visibility:visible}.bar .btn{width:100%}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}#rain{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}#rain{display:none}.tick div,dialog[open]{animation:none}}
 </style>
 </head>
 <body>
 <button class="alert" id="alert" type="button"><i>T</i><span><b>Tidewire Alert+</b>Don’t look away.</span><u>now</u></button>
+<div class="tick"><div><ul><li>Instant digital access</li><li>14-day refund guarantee</li><li>Secure checkout</li><li>Phone, tablet or e-reader</li><li>Pay once, keep it</li></ul><ul aria-hidden="true"><li>Instant digital access</li><li>14-day refund guarantee</li><li>Secure checkout</li><li>Phone, tablet or e-reader</li><li>Pay once, keep it</li></ul><ul aria-hidden="true"><li>Instant digital access</li><li>14-day refund guarantee</li><li>Secure checkout</li><li>Phone, tablet or e-reader</li><li>Pay once, keep it</li></ul><ul aria-hidden="true"><li>Instant digital access</li><li>14-day refund guarantee</li><li>Secure checkout</li><li>Phone, tablet or e-reader</li><li>Pay once, keep it</li></ul></div></div>
+<div class="dock"><button class="cartbtn" id="cartbtn" type="button" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b id="count" hidden>1</b></button></div>
 <header>
   <a href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24Q24 4 44 24Q24 44 4 24Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><circle cx="24" cy="24" r="6.5" fill="currentColor"/></svg>Damon Vorell</a>
 </header>
@@ -115,8 +136,8 @@ footer{border-top:1px solid var(--line);padding:38px var(--pad) 52px;color:var(-
   <div class="copy">
     <h1>He built the alert nobody can <em>ignore.</em></h1>
     <p>Nick Varga gets paid to keep you looking at your phone. One night, on a dark road, one of his own alerts lights up.</p>
-    <div class="cta"><a class="btn" href="#get" data-cta>Be first to read it</a><a class="watch" id="watch" href="#film">Watch the film</a></div>
-    <small>Coming soon to Kindle and paperback</small>
+    <div class="cta"><button class="btn" type="button" data-cta>Get the book</button><a class="watch" id="watch" href="#film">Watch the film</a></div>
+    <small>Ebook <span data-p="ebook"></span>, with audiobook <span data-p="bundle"></span></small>
   </div>
 </section>
 
@@ -124,62 +145,77 @@ footer{border-top:1px solid var(--line);padding:38px var(--pad) 52px;color:var(-
   <h2>Somebody is paid to make you <em>look.</em></h2>
   <div class="player"><video id="vsl" src="assets/unplugged-film.mp4" poster="assets/film-poster.jpg" preload="none" playsinline></video>
   <button class="play" id="play" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5l16 9.5-16 9.5z"/></svg></i>Play with sound, 1:23</button></div>
-  <a class="btn" href="#get" data-cta>Be first to read it</a>
+  <button class="btn" type="button" data-cta>Get the book</button>
+</section>
+
+<section class="buy" id="get">
+  <h2>Read it. Hear it. <em>Or both.</em></h2>
+  <div class="shop">
+    <article class="item"><img src="assets/kindle.jpg" alt="" loading="lazy"><div class="info"><h3>Ebook</h3><p class="price"><span data-p="ebook"></span></p><button class="btn" type="button" data-add="ebook" aria-label="Add to cart: Ebook">Add to cart</button></div></article>
+    <article class="item best"><span class="tag">Best value</span><img src="assets/bundle.jpg" alt="" loading="lazy"><div class="info"><h3>Ebook + audiobook</h3><p class="price"><span data-p="bundle"></span><s id="was"></s></p><button class="btn" type="button" data-add="bundle" aria-label="Add to cart: Ebook + audiobook">Add to cart</button></div></article>
+    <article class="item"><img src="assets/audio.jpg" alt="" loading="lazy"><div class="info"><h3>Audiobook</h3><p class="price"><span data-p="audio"></span></p><button class="btn" type="button" data-add="audio" aria-label="Add to cart: Audiobook">Add to cart</button></div></article>
+  </div>
 </section>
 
 <section class="road">
   <img src="assets/road.jpg" alt="A phone with a shattered screen on a wet road. The alert on it reads: Are you still there?" loading="lazy">
   <div><h2>Then it was his turn to look.</h2>
-  <p>The crash brings a prescription. The prescription brings a refill. The bills bring everything else. The man who knew exactly how the system works is now its best customer.</p></div>
+  <p>The man who knew how the system works is now its best customer.</p></div>
 </section>
 
 <section class="cages">
   <h2>Three cages. <em>One way out.</em></h2>
   <div class="grid">
-    <article class="cage"><img src="assets/screen.jpg" alt="Rows of phones glowing red" loading="lazy"><div><h3>The Screen</h3><p>Fear keeps people watching. Nick turns it into a feature.</p></div></article>
-    <article class="cage"><img src="assets/pill.jpg" alt="A pill bottle labelled Varga, Nick, with tablets spilled around it" loading="lazy"><div><h3>The Pill</h3><p>Thirty days of relief, and a doctor with no time to ask.</p></div></article>
-    <article class="cage"><img src="assets/debt.jpg" alt="Shrinking stacks of coins in front of a credit card" loading="lazy"><div><h3>The Debt</h3><p>Minimum payments, quick loans and his brother’s bets.</p></div></article>
+    <article class="cage"><img src="assets/screen.jpg" alt="Rows of phones glowing red" loading="lazy"><div><h3>The Screen</h3></div></article>
+    <article class="cage"><img src="assets/pill.jpg" alt="A pill bottle labelled Varga, Nick, with tablets spilled around it" loading="lazy"><div><h3>The Pill</h3></div></article>
+    <article class="cage"><img src="assets/debt.jpg" alt="Shrinking stacks of coins in front of a credit card" loading="lazy"><div><h3>The Debt</h3></div></article>
   </div>
 </section>
 
 <section class="real">
   <img src="assets/table.jpg" alt="The book on a wooden table beside a phone lying face down" loading="lazy">
   <div><h2>Nick isn’t real. The incentives are.</h2>
-  <p>Tidewire and everyone in it are fiction. The way attention, pills and debt make money is not.</p>
-  <p>The book closes with What’s Real, an afterword that separates the two and lists its sources.</p></div>
+  <p>The last chapter shows you what’s true, with sources.</p></div>
 </section>
 
-<section class="buy" id="get">
-  <h2>Choose your copy.</h2>
-  <fieldset class="shop" aria-label="Format">
-    <label><input type="radio" name="fmt" value="kindle" checked><img src="assets/kindle.jpg" alt="" loading="lazy"><span><b>Kindle</b><small>Coming soon</small></span></label>
-    <label><input type="radio" name="fmt" value="paperback"><img src="assets/paper.jpg" alt="" loading="lazy"><span><b>Paperback</b><small>Coming soon</small></span></label>
-  </fieldset>
-  <div class="action" id="action"></div>
-</section>
 </main>
-<footer><p>Unplugged is a work of fiction. Names, characters, businesses and events are invented or used fictitiously. The story deals with opioid addiction, gambling, debt and a serious car crash. Damon Vorell is a pen name.</p><p>© 2026 Damon Vorell</p><!-- TODO: "Published by <LLC name>" --></footer>
-<div class="bar" id="bar"><a class="btn" href="#get" data-cta>Be first to read it</a></div>
+<footer><p>Unplugged is a work of fiction. Names, characters, businesses and events are invented or used fictitiously. The story deals with opioid addiction, gambling, debt and a serious car crash. Damon Vorell is a pen name.</p><p>Not for you? Email <a href="mailto:damonvorell@gmail.com" style="color:inherit">damonvorell@gmail.com</a> within 14 days of buying for a full refund.</p><p>© 2026 Damon Vorell</p><!-- TODO: "Published by <LLC name>" --></footer>
+<div class="bar" id="bar"><button class="btn" type="button" data-cta>Get the book</button></div>
+
+<dialog id="cart" aria-labelledby="carth">
+  <div class="top"><h2 id="carth">Your cart</h2><button class="x" id="close" type="button" aria-label="Close cart">×</button></div>
+  <div id="full"><img id="pic" src="assets/bundle.jpg" alt="">
+    <div role="radiogroup" aria-label="Format" id="opts"></div>
+    <button class="btn pay" id="pay" type="button"></button><p class="under" id="msg" role="status"></p>
+    <p class="under">14-day refund guarantee. Any tax is shown at checkout.</p><button class="rm" id="rm" type="button">Remove</button></div>
+  <div id="none"><p style="margin:26px 0">Nothing in here yet.</p><button class="btn pay" type="button" data-cta>Get the book</button></div>
+</dialog>
 
 <script>
-/* ---------- LAUNCH SETTINGS ----------
-   buy:    paste Amazon links; the email form turns into a buy button.
-   signup: form endpoint from MailerLite / Kit (fields: email, format). */
-const SITE={buy:{kindle:"",paperback:""},signup:""};
-const $=(s,r=document)=>[...r.querySelectorAll(s)],id=s=>document.getElementById(s),live=SITE.buy.kindle||SITE.buy.paperback,act=id('action'),fmt=()=>$('[name=fmt]:checked')[0].value;
-const name={kindle:'Kindle',paperback:'paperback'};
-if(live){
-  act.innerHTML='<a class="btn"></a>';const a=act.firstChild,up=()=>{a.href=SITE.buy[fmt()];a.textContent=`Buy the ${name[fmt()]} edition on Amazon`};
-  $('[name=fmt]').forEach(r=>{const u=SITE.buy[r.value];r.disabled=!u;r.checked=u===live;r.parentNode.querySelector('small').textContent=u?'Available now':'Coming soon';r.onchange=up});up();
-  $('.copy small')[0].textContent='Available now on Amazon';$('[data-cta]').forEach(a=>a.textContent='Get the book');
-}else{
-  act.innerHTML='<form method="post" novalidate><input type="email" name="email" placeholder="you@email.com" aria-label="Email address" aria-describedby="note" autocomplete="email" required><input type="hidden" name="format"><button class="btn"></button></form><p class="note" id="note" role="status">One email when it’s out. Unsubscribe anytime.</p>';
-  const f=act.firstChild,n=id('note'),up=()=>f.querySelector('button').textContent=`Tell me when it’s out ${fmt()==='kindle'?'on':'in'} ${name[fmt()]}`;
-  $('[name=fmt]').forEach(r=>r.onchange=up);up();if(SITE.signup)f.action=SITE.signup;
-  f.addEventListener('submit',e=>{const ok=f.email.checkValidity();f.email.setAttribute('aria-invalid',!ok);f.format.value=fmt();if(ok&&SITE.signup)return;e.preventDefault();n.classList.add('msg');
-    n.textContent=ok?'Sign-ups aren’t open yet, so nothing was saved. Please check back soon.':'That email doesn’t look right. Check it and try again.';if(!ok)f.email.focus()});
-}
-/* film */
+/* ---------- STORE SETTINGS ----------
+   price: in US dollars; must match the price set at the payment provider.
+   link:  checkout link for that product. While it is empty, nobody can pay. */
+const STORE={
+  ebook: {name:'Ebook',            price: 9.99,img:'kindle',link:''},
+  bundle:{name:'Ebook + audiobook',price:21.99,img:'bundle',link:''},
+  audio: {name:'Audiobook',        price:16.99,img:'audio', link:''}
+};
+const $=(s,r=document)=>[...r.querySelectorAll(s)],id=s=>document.getElementById(s),usd=n=>'$'+n.toFixed(2);
+$('[data-p]').forEach(e=>e.textContent=usd(STORE[e.dataset.p].price));id('was').textContent=usd(STORE.ebook.price+STORE.audio.price);id('was').setAttribute('aria-label','Bought separately '+id('was').textContent);
+/* cart: one book, so it holds one format, and the format can be switched inside it */
+let pick=null;try{pick=localStorage.getItem('cart')}catch{}if(!Object.hasOwn(STORE,pick||''))pick=null;
+const cart=id('cart');
+id('opts').innerHTML=Object.entries(STORE).map(([k,p])=>`<label class="opt"><input type="radio" name="fmt" value="${k}">${p.name}<span>${usd(p.price)}</span></label>`).join('');
+const draw=()=>{id('full').hidden=!pick;id('none').hidden=!!pick;id('count').hidden=!pick;id('cartbtn').setAttribute('aria-label',pick?'Open cart, 1 item':'Open cart, empty');id('msg').textContent='';
+  if(pick){const p=STORE[pick];id('pic').src=`assets/${p.img}.jpg`;id('pay').textContent=`Pay ${usd(p.price)}`;$('[name=fmt]').forEach(r=>r.checked=r.value===pick)}
+  try{pick?localStorage.setItem('cart',pick):localStorage.removeItem('cart')}catch{}};
+const show=()=>{draw();if(!cart.open){v.pause();cart.showModal()}},add=k=>{pick=k;show()};
+$('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));$('[data-cta]').forEach(b=>b.onclick=()=>add(pick||'bundle'));
+$('[name=fmt]').forEach(r=>r.onchange=()=>{pick=r.value;draw()});
+id('cartbtn').onclick=show;id('close').onclick=()=>cart.close();id('rm').onclick=()=>{pick=null;draw()};cart.onclick=e=>{if(e.target===cart&&e.clientX<cart.getBoundingClientRect().left)cart.close()};
+id('pay').onclick=()=>{const u=STORE[pick].link;if(u)location.href=u;else id('msg').textContent='Checkout isn’t open yet. You haven’t been charged.'};
+draw();
+/* film *//* film */
 const v=id('vsl'),pb=id('play'),go=()=>{off();v.play()};pb.onclick=go;id('watch').onclick=go;
 v.onplay=()=>{pb.hidden=true;v.controls=true};v.onended=()=>{v.controls=false;v.load();pb.hidden=false};
 /* one alert, once: drops in, leaves by itself or on tap */
