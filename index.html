@@ -265,15 +265,8 @@ footer{border-top:1px solid var(--line);padding:38px var(--pad) 52px;color:var(-
   <div class="end"><h3>Six days. Fifty-nine chapters.</h3><button class="btn" type="button" data-cta>Get the book</button></div></div>
 </dialog>
 
+<script src="assets/store.js"></script>
 <script>
-/* ---------- STORE SETTINGS ----------
-   price: in US dollars; must match the price set at the payment provider.
-   link:  Payhip checkout. Payhip takes the payment, then shows and emails the download. */
-const STORE={
-  ebook: {name:'Ebook',            price: 6.99,img:'kindle',files:'EPUB and PDF',link:'https://payhip.com/buy?link=Wl3pY'},
-  bundle:{name:'Ebook + audiobook',price:15.99,img:'bundle',files:'EPUB, PDF and MP3',link:'https://payhip.com/buy?link=pTtrH'},
-  audio: {name:'Audiobook',        price:12.99,img:'audio',files:'MP3, 4 hours 45 minutes',link:'https://payhip.com/buy?link=69JwD'}
-};
 const $=(s,r=document)=>[...r.querySelectorAll(s)],id=s=>document.getElementById(s),usd=n=>'$'+n.toFixed(2);
 $('[data-p]').forEach(e=>e.textContent=usd(STORE[e.dataset.p].price));id('was').textContent=usd(STORE.ebook.price+STORE.audio.price);id('was').setAttribute('aria-label','Bought separately '+id('was').textContent);
 /* cart: one book, so it holds one format, and the format can be switched inside it */
@@ -281,7 +274,7 @@ let pick=null;try{pick=localStorage.getItem('cart')}catch{}if(!Object.hasOwn(STO
 const cart=id('cart');
 id('opts').innerHTML=Object.entries(STORE).map(([k,p])=>`<label class="opt"><input type="radio" name="fmt" value="${k}">${p.name}<span>${usd(p.price)}</span></label>`).join('');
 const draw=()=>{id('full').hidden=!pick;id('none').hidden=!!pick;id('count').hidden=!pick;id('cartbtn').setAttribute('aria-label',pick?'Open cart, 1 item':'Open cart, empty');
-  if(pick){const p=STORE[pick];id('pic').src=`assets/${p.img}.jpg`;id('pay').textContent=`Pay ${usd(p.price)}`;id('pay').href=p.link;id('msg').textContent=`You get: ${p.files}. Download it as soon as you’ve paid. The link is emailed to you too.`;$('[name=fmt]').forEach(r=>r.checked=r.value===pick)}
+  if(pick){const p=STORE[pick];id('pic').src=`assets/${p.img}.jpg`;id('pay').textContent=`Pay ${usd(p.price)}`;id('pay').href='checkout.html?p='+pick;id('msg').textContent=`You get: ${p.files}. Download it as soon as you’ve paid. The link is emailed to you too.`;$('[name=fmt]').forEach(r=>r.checked=r.value===pick)}
   try{pick?localStorage.setItem('cart',pick):localStorage.removeItem('cart')}catch{}};
 const rd=id('reader');$('[data-read]').forEach(b=>b.onclick=()=>{off();v.pause();rd.showModal();rd.scrollTop=0});id('readx').onclick=()=>rd.close();rd.onclick=e=>{if(e.target===rd&&e.clientX<rd.getBoundingClientRect().left)rd.close()};
 const show=()=>{draw();if(rd.open)rd.close();if(!cart.open){v.pause();cart.showModal()}},add=k=>{pick=k;show()};

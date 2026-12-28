@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · Unplugged by Damon Vorell</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050508">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23ff3b20'/%3E%3Cpath d='M10 32Q32 8 54 32Q32 56 10 32Z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050508;--up:#0f0e13;--line:#2a272d;--ink:#f4ece0;--mute:#b3aaa2;--red:#ff4a2e;--serif:"Instrument Serif",Georgia,serif;--sans:Archivo,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,64px);border-bottom:1px solid var(--line);font-weight:600}
+header a{color:var(--ink);text-decoration:none;display:flex;gap:11px;align-items:center}
+header svg{width:32px;height:32px;color:var(--red)}
+header .back{font-weight:500;font-size:.98rem;color:var(--mute)}header .back:hover{color:var(--ink)}
+main{flex:1;display:flex;position:relative;min-height:560px}
+.pay-here{flex:1;display:flex;background:#000}
+.pay-here iframe{flex:1;width:100%;height:auto;min-height:100%;border:0;display:block;filter:invert(1) hue-rotate(180deg)} /* Payhip's form is white; this turns it dark */
+.wait{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--mute);text-align:center;padding:24px}
+.wait a{color:var(--ink)}
+main.on .wait{display:none}
+@media(max-width:600px){header{padding:14px 16px}header .back{font-size:.9rem}}
+</style>
+</head>
+<body>
+<header>
+  <a href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24Q24 4 44 24Q24 44 4 24Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><circle cx="24" cy="24" r="6.5" fill="currentColor"/></svg>Damon Vorell</a>
+  <a class="back" href="./">← Back to the book</a>
+</header>
+<main id="main">
+  <h1 hidden>Checkout</h1>
+  <div class="pay-here"></div>
+  <div class="wait" id="wait"><p>Loading secure payment…</p></div>
+</main>
+<script src="assets/store.js"></script>
+<script>
+/* The payment form is Payhip's, shown inside this page so the buyer never leaves the site.
+   Payhip.Checkout.open() only redirects, so the inline frame is created directly;
+   if that ever stops working, the buyer is sent to Payhip's own payment page instead. */
+const id=s=>document.getElementById(s);
+let pick=new URLSearchParams(location.search).get('p');
+if(!Object.hasOwn(STORE,pick||''))pick='bundle';
+const direct='https://payhip.com/buy?link='+STORE[pick].code,box=document.querySelector('.pay-here');
+let tries=0;
+(function open(){
+  if(!(window.Payhip&&Payhip.Checkout)){
+    if(++tries>40){id('wait').innerHTML=`<p>The payment form didn’t load.<br><a href="${direct}">Open the payment page instead</a></p>`;return}
+    return void setTimeout(open,250)}
+  /* Payhip itself skips the frame in the Facebook and Instagram apps and when it sees its cookies blocked */
+  /* Safari blocks cookies inside frames from other sites and the form has not been tried there yet:
+     iPhone, iPad and Safari go to Payhip's page unless the address has &frame=1 (for testing) */
+  const ua=navigator.userAgent,safari=/iPhone|iPad|iPod/.test(ua)||(/Safari/.test(ua)&&!/Chrome|Chromium|Android|Edg/.test(ua));
+  if(safari&&!/[?&]frame=1/.test(location.search))return location.replace(direct);
+  if(/FBAN|FBAV|Instagram|musical_ly|BytedanceWebview|TikTok/i.test(ua)||(Payhip.State&&Payhip.State.cookieBugDetected))return location.replace(direct);
+  if(!window.PayhipSetupFinished){try{Payhip.Setup()}catch{}return void setTimeout(open,700)}
+  try{
+    Payhip.Checkout.createCheckoutIframe([STORE[pick].code],{iframeTarget:box,iframeInitialHeight:'100%',iframeStyle:''},true);
+    const f=box.querySelector('iframe');if(!f)throw 0;
+    f.title='Payment';f.removeAttribute('height');
+    f.addEventListener('load',()=>id('main').classList.add('on'),{once:true});
+    f.allow='payment';f.src=f.src; /* reload with payment permission so Google Pay and Apple Pay work in the frame */
+    new MutationObserver(()=>{if(!box.querySelector('iframe'))location.href='./'}).observe(box,{childList:true}); /* the form's own close button */
+  }catch{location.replace(direct)}
+})();
+</script>
+<script src="https://payhip.com/payhip.js"></script>
+</body>
+</html>
